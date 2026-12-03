@@ -42,7 +42,10 @@ export async function loadDecryptedSecrets(): Promise<{
       username: data.redditUsername,
       password: decryptSecret(data.redditPassword),
     },
-    groqApiKey: decryptSecret(data.groqApiKey),
+    groqApiKey:
+      (data.groqApiKey ? decryptSecret(data.groqApiKey) : "") ||
+      process.env.GROQ_API_KEY?.trim() ||
+      "",
   };
 }
 
