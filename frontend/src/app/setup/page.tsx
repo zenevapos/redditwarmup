@@ -232,14 +232,13 @@ export default function SetupPage() {
 
         <div>
           <label className="block text-xs font-medium text-slate-300">
-            Groq API Key *
+            Groq API Key (BYOK — optional if server default is configured)
           </label>
           <input
             type="password"
-            required
             value={groqApiKey}
             onChange={(e) => setGroqApiKey(e.target.value)}
-            placeholder="gsk_..."
+            placeholder="gsk_... (leave blank to use server default key)"
             className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-reddit-orange focus:outline-none"
           />
         </div>
