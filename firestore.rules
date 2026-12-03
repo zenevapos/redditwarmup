@@ -1,0 +1,39 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Secrets (Reddit credentials, OAuth tokens, Groq API key) are NEVER accessible
+    // from client SDKs. Only Firebase Admin SDK inside Cloud Functions may read/write them.
+    match /secrets/{document=**} {
+      allow read, write: if false;
+    }
+
+    // All operational collections are managed through authenticated Cloud Functions
+    // (Firebase Admin SDK bypasses client security rules).
+    // Client-side direct access is denied by default to protect single-user data.
+    match /config/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /subreddits/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /posts/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /activityLogs/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /system/{document=**} {
+      allow read, write: if false;
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

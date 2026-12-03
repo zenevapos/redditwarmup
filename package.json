@@ -1,0 +1,17 @@
+{
+  "name": "reddit-warmup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RedditWarmup — zero-budget Reddit account warm-up and post scheduling tool",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:functions": "npm --prefix functions run build",
+    "build": "npm run build:functions && npm run build:frontend",
+    "lint:frontend": "npm --prefix frontend run lint",
+    "emulators": "firebase emulators:start",
+    "deploy:rules": "firebase deploy --only firestore",
+    "deploy:functions": "firebase deploy --only functions",
+    "deploy": "firebase deploy"
+  }
+}
