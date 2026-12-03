@@ -497,18 +497,25 @@ export const saveSetup = onRequest({ region: REGION }, async (req, res) => {
     const redditClientSecret = body.redditClientSecret?.trim();
     const redditUsername = body.redditUsername?.trim().replace(/^u\//i, "");
     const redditPassword = body.redditPassword;
-    const groqApiKey = body.groqApiKey?.trim();
+    const groqApiKey = body.groqApiKey?.trim() || process.env.GROQ_API_KEY?.trim() || "";
 
     if (
       !redditClientId ||
       !redditClientSecret ||
       !redditUsername ||
-      !redditPassword ||
-      !groqApiKey
+      !redditPassword
     ) {
       res.status(400).json({
         error:
-          "Reddit client ID, client secret, username, password, and Groq API key are all required.",
+          "Reddit client ID, client secret, username, and password are required (BYOK).",
+      });
+      return;
+    }
+
+    if (!groqApiKey) {
+      res.status(400).json({
+        error:
+          "Groq API key is required (enter your own BYOK key or configure GROQ_API_KEY on the server).",
       });
       return;
     }
